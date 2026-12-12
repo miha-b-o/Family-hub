@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f7fb">
+<meta name="description" content="Družinski koledar in organizator">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+<title>Family Hub</title>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="Family Hub"><span class="brand-mark">✦</span><span>Family Hub<small>NAŠA DRUŽINA</small></span></a>
+    <div class="side-label">DRUŽINSKI ČLANI</div>
+    <div id="member-chips" class="member-chips"></div>
+    <div class="side-label">ORGANIZACIJA</div>
+    <nav id="desktop-nav" class="nav-list" aria-label="Glavna navigacija">
+      <button class="nav-link active" data-view="calendar"><span>▦</span> Koledar</button>
+      <button class="nav-link" data-view="school"><span>⌂</span> Šola</button>
+      <button class="nav-link" data-view="tasks"><span>✓</span> Naloge</button>
+      <button class="nav-link" data-view="shopping"><span>🛒</span> Nakupi</button>
+      <button class="nav-link" data-view="family"><span>♡</span> Družina</button>
+    </nav>
+    <div class="sidebar-note">Vsi družinski načrti na enem mestu.</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">DRUŽINSKI ORGANIZATOR</div><h1 id="page-title">Družinski koledar</h1></div>
+      <div class="top-actions"><button class="button secondary" id="today-button">Danes</button><button class="button primary" id="quick-add">＋ Dodaj aktivnost</button></div>
+    </header>
+
+    <section class="view active" id="view-calendar">
+      <section class="panel day-panel">
+        <div class="panel-heading day-heading">
+          <div><div class="eyebrow">DNEVNI PREGLED</div><h2 id="selected-date-title">Današnje aktivnosti</h2><p id="selected-date-subtitle">Vse, kar je danes na družinskem urniku.</p></div>
+          <button class="button primary" id="add-day-event">＋ Dodaj aktivnost</button>
+        </div>
+        <div id="day-agenda" class="agenda"></div>
+      </section>
+      <div class="week-heading">
+        <div><h2>Ta teden</h2><p>Izberi dan za pregled aktivnosti.</p></div>
+        <div class="week-controls"><button class="icon-button" id="prev-week" aria-label="Prejšnji teden">‹</button><strong id="week-label"></strong><button class="icon-button" id="next-week" aria-label="Naslednji teden">›</button></div>
+      </div>
+      <div id="week-grid" class="week-grid"></div>
+    </section>
+
+    <section class="view" id="view-school">
+      <div class="section-toolbar"><div><div class="eyebrow">POUK IN OBVEZNOSTI</div><h2>Šola</h2></div><button class="button primary" id="add-notice">＋ Dodaj obvestilo</button></div>
+      <div id="timetable-grid" class="timetable-grid"></div>
+      <section class="panel"><div class="panel-heading"><div><h2>Obvestila, testi in domače naloge</h2><p>Za oba otroka.</p></div></div><div id="school-notices"></div></section>
+    </section>
+
+    <section class="view" id="view-tasks">
+      <div class="section-toolbar"><div><div class="eyebrow">SKUPNE OBVEZNOSTI</div><h2>Naloge</h2></div><button class="button primary" id="add-task">＋ Dodaj nalogo</button></div>
+      <section class="panel"><div id="task-list"></div></section>
+    </section>
+
+    <section class="view" id="view-shopping">
+      <div class="section-toolbar"><div><div class="eyebrow">SKUPNI SEZNAM</div><h2>Nakupovalni seznam</h2></div><button class="button primary" id="add-shopping">＋ Dodaj izdelek</button></div>
+      <section class="panel"><div id="shopping-list"></div></section>
+    </section>
+
+    <section class="view" id="view-family">
+      <div class="section-toolbar"><div><div class="eyebrow">NAŠI ČLANI</div><h2>Družina</h2></div><button class="button primary" id="add-member">＋ Dodaj člana</button></div>
+      <div id="family-grid" class="family-grid"></div>
+      <section class="panel storage-panel"><h3>Podatki in varnostna kopija</h3><p>Podatki se trenutno shranjujejo v tem brskalniku. Za prenos na drug telefon uporabi izvoz in nato uvoz.</p><div class="inline-actions"><button class="button secondary" id="export-data">Izvozi podatke</button><label class="button secondary file-button">Uvozi podatke<input type="file" id="import-data" accept="application/json"></label></div></section>
+    </section>
+  </main>
+</div>
+
+<nav class="mobile-nav" id="mobile-nav" aria-label="Mobilna navigacija">
+  <button class="active" data-view="calendar"><span>▦</span>Koledar</button><button data-view="school"><span>⌂</span>Šola</button><button data-view="tasks"><span>✓</span>Naloge</button><button data-view="shopping"><span>🛒</span>Nakupi</button><button data-view="family"><span>♡</span>Družina</button>
+</nav>
+
+<div class="modal-backdrop" id="modal-backdrop" aria-hidden="true"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-top"><h2 id="modal-title">Dodaj</h2><button class="icon-button" id="close-modal" aria-label="Zapri">×</button></div><form id="modal-form"></form></section></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="./js/app.js"></script>
+</body></html>
