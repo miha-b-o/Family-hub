@@ -1,10 +1,10 @@
 {
-  "name": "Family Hub – Naša družina",
-  "short_name": "Family Hub",
+  "name": "Družina Borovnica",
+  "short_name": "Borovnica",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f4f6fb",
-  "theme_color": "#f5f7fb",
+  "background_color": "#edf6fc",
+  "theme_color": "#eaf5fc",
   "icons": [
     {
       "src": "./icons/icon.svg",

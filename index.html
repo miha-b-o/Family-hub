@@ -8,12 +8,12 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./style.css">
-<title>Family Hub</title>
+<title>Družina Borovnica</title>
 </head>
 <body>
 <div class="app-shell">
   <aside class="sidebar">
-    <a class="brand" href="#" aria-label="Family Hub"><span class="brand-mark">✦</span><span>Family Hub<small>NAŠA DRUŽINA</small></span></a>
+    <a class="brand" href="#" aria-label="Family Hub"><span class="brand-mark"><img src="./icons/icon.svg" alt=""></span><span>Družina Borovnica<small>SKUPAJ VSAK DAN</small></span></a>
     <div class="side-label">DRUŽINSKI ČLANI</div>
     <div id="member-chips" class="member-chips"></div>
     <div class="side-label">ORGANIZACIJA</div>
@@ -42,10 +42,11 @@
         <div id="day-agenda" class="agenda"></div>
       </section>
       <div class="week-heading">
-        <div><h2>Ta teden</h2><p>Izberi dan za pregled aktivnosti.</p></div>
-        <div class="week-controls"><button class="icon-button" id="prev-week" aria-label="Prejšnji teden">‹</button><strong id="week-label"></strong><button class="icon-button" id="next-week" aria-label="Naslednji teden">›</button></div>
+        <div><h2>Danes in naslednjih 6 dni</h2><p>Pregled aktivnosti za prihodnjih sedem dni.</p></div>
+        <div class="week-controls"><strong id="week-label"></strong><button class="button secondary month-toggle" id="month-toggle" aria-expanded="false">Mesečni pregled</button></div>
       </div>
       <div id="week-grid" class="week-grid"></div>
+      <section id="month-view" class="panel month-view" hidden><div class="month-toolbar"><button class="icon-button" id="prev-month">‹</button><h2 id="month-label"></h2><button class="icon-button" id="next-month">›</button></div><div class="month-grid" id="month-grid"></div></section>
     </section>
 
     <section class="view" id="view-school">

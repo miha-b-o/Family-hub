@@ -1,4 +1,4 @@
-const CACHE="family-hub-v2-cache";
+const CACHE="druzina-borovnica-v4-cache";
 const FILES=["./","./index.html","./style.css","./manifest.json","./js/app.js","./js/store.js","./js/calendar.js","./js/school.js","./js/tasks.js","./js/family.js","./js/supabase.js","./icons/icon.svg"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES))));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))));

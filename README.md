@@ -1,4 +1,4 @@
-# Family Hub v2
+# Družina Borovnica v2
 
 Večdatotečna začetna različica družinskega organizatorja.
 
@@ -29,3 +29,6 @@ GitHub Pages mora biti nastavljen na `main` in `/ (root)`.
 
 ## Lokalno testiranje
 ES module je treba odpreti prek spletnega strežnika (npr. GitHub Pages/Netlify), ne kot `file://` iz aplikacije Datoteke.
+
+
+Posodobitev v3: svetlo moder videz, profili s fotografijami ob aktivnostih, drseči pregled danes + naslednjih 6 dni in mesečni pregled.
