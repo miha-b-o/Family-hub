@@ -1,5 +1,6 @@
-const CACHE="druzina-borovnica-v4-1-cache";
+const CACHE="druzina-borovnica-v4-2-cache";
 const FILES=["./","./index.html","./style.css","./manifest.json","./js/app.js","./js/store.js","./js/calendar.js","./js/school.js","./js/tasks.js","./js/family.js","./js/supabase.js","./icons/icon.svg"];
-self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES))));
-self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))));
-self.addEventListener("fetch",event=>{if(event.request.method!=="GET")return;event.respondWith(caches.match(event.request).then(hit=>hit||fetch(event.request).then(response=>{const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy));return response;}).catch(()=>caches.match("./index.html"))));});
+self.addEventListener("install",event=>event.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(FILES);await self.skipWaiting();})()));
+self.addEventListener("activate",event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim();})()));
+self.addEventListener("fetch",event=>{if(event.request.method!=="GET")return;const url=new URL(event.request.url);if(url.origin!==location.origin)return;const isAppFile=url.pathname.endsWith(".html")||url.pathname.endsWith(".js")||url.pathname.endsWith(".css")||url.pathname.endsWith(".svg")||url.pathname.endsWith(".json");if(isAppFile){event.respondWith((async()=>{try{const response=await fetch(event.request,{cache:"no-store"});if(response.ok){const c=await caches.open(CACHE);c.put(event.request,response.clone());}return response;}catch{const cached=await caches.match(event.request);return cached||caches.match("./index.html");}})());}}
+);
