@@ -18,3 +18,9 @@ body{background:linear-gradient(180deg,#eaf5fc 0%,#f4f9fd 55%,#edf6fc 100%);colo
 
 /* School timetable readability and mobile scrolling */
 .table-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.timetable-card{min-width:0}.timetable{min-width:560px}.timetable td{min-width:70px;height:42px}.month-view[hidden]{display:none!important}.month-view{scroll-margin-top:16px}
+
+/* Družina Borovnica: čas konca neposredno pod začetkom; skrij podvojeni hitri gumb. */
+.time-fields{display:grid;gap:8px;align-content:start}.time-fields .form-field{margin:0}#quick-add{display:none!important}
+
+/* Family Hub v4.4: activity time and weekly repeat controls */
+.event-time-grid{grid-template-columns:1fr 1fr;align-items:start}.time-fields{display:grid;gap:8px;align-content:start}.time-fields .form-field{margin:0}.recurrence-field label{display:flex;align-items:center;gap:9px}.recurrence-field input{width:18px;height:18px;accent-color:var(--blue)}#repeat-until-wrap[hidden]{display:none!important}
