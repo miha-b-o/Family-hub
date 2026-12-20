@@ -1,4 +1,4 @@
-const CACHE="druzina-borovnica-v4-4-weekly-cache";
+const CACHE="druzina-borovnica-v4-5-cache";
 const FILES=["./","./index.html","./style.css","./manifest.json","./js/app.js","./js/store.js","./js/calendar.js","./js/school.js","./js/tasks.js","./js/family.js","./js/supabase.js","./icons/icon.svg"];
 self.addEventListener("install",event=>event.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(FILES);await self.skipWaiting();})()));
 self.addEventListener("activate",event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim();})()));

@@ -1,17 +1,11 @@
-# Družina Borovnica v4.2
+# Družina Borovnica – različica 4.5
 
-Popravljena različica obstoječe aplikacije.
+Izhodišče je preverjena različica 4.2 z lokalnim shranjevanjem podatkov.
 
-## Popravki
-- V šolskem zavihku se urnika izrišeta za prva dva člana z vlogo `Otrok` (ne za tretjega odraslega).
-- Urejanje in shranjevanje urnika ostaja na voljo za oba otroka, od ponedeljka do petka in do šest ur na dan.
-- Starejša oblika podatkov za urnike se ob nalaganju prilagodi novi obliki.
-- Vnos podatkov se normalizira, da manjkajoči seznami ne prekinejo izrisa aplikacije.
-- Mesečni pregled se odpre/zapre z gumbom, omogoča premik med meseci in izbiro datuma.
-- Service worker ima novo oznako predpomnilnika in za HTML/JS/CSS najprej preveri omrežno različico, da se ne prikazuje stara koda.
+## Namestitev na GitHub Pages
+Naloži vse datoteke in mape iz ZIP-a v korensko mapo repozitorija ter potrdi spremembe. Ne naloži ZIP-a kot ene same datoteke.
 
-## Namestitev
-Razširi ZIP in naloži vse datoteke na GitHub na enake poti kot obstoječe. Ne ustvari dodatne nadrejene mape. Po nalaganju odpri aplikacijo v Safariju in osveži stran.
-
-## Podatki
-Aplikacija še vedno shranjuje podatke lokalno v brskalniku. Pred večjo zamenjavo priporočamo izvoz varnostne kopije v zavihku Družina. Ta paket ne briše lokalnih podatkov.
+## Pomembno
+- Podatki ostanejo v brskalniku na napravi (localStorage); ta različica ne aktivira Supabase sinhronizacije.
+- Pred zamenjavo obstoječih datotek izvozi varnostno kopijo iz aplikacije.
+- Tedenski termini so shranjeni kot posamezni dogodki v isti družini ponovitev. Pri brisanju aplikacija vpraša, ali želiš izbrisati celotno serijo ali samo izbrani termin.
