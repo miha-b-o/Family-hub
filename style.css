@@ -19,3 +19,14 @@ body{background:linear-gradient(180deg,#eaf5fc 0%,#f4f9fd 55%,#edf6fc 100%);colo
 /* School timetable readability and mobile scrolling */
 .table-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.timetable-card{min-width:0}.timetable{min-width:560px}.timetable td{min-width:70px;height:42px}.month-view[hidden]{display:none!important}.month-view{scroll-margin-top:16px}
 .event-time small{display:block;font-size:.72rem;opacity:.72;margin-top:3px}
+
+/* Family Hub v4.7 improvements */
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.event-row{grid-template-columns:58px 4px minmax(0,1fr) auto;gap:10px;padding:11px 13px}
+.row-actions{display:flex;gap:6px;align-items:center;justify-content:flex-end;white-space:nowrap}
+.row-actions .mini-button{padding:7px 9px}
+.bulk-actions{display:flex;justify-content:flex-end;padding:12px 2px 2px}
+.bulk-select{display:flex;align-items:center;margin-left:4px}
+.bulk-select input{width:18px;height:18px;accent-color:var(--blue)}
+.timetable{min-width:760px}
+@media(max-width:680px){.top-actions{gap:5px}.top-actions .button{padding:9px 10px;font-size:11px}.event-row{grid-template-columns:48px 4px minmax(0,1fr);gap:8px}.row-actions{grid-column:3;justify-content:flex-end}.row-actions .mini-button{padding:6px 8px}}
