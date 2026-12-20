@@ -30,3 +30,6 @@ body{background:linear-gradient(180deg,#eaf5fc 0%,#f4f9fd 55%,#edf6fc 100%);colo
 .bulk-select input{width:18px;height:18px;accent-color:var(--blue)}
 .timetable{min-width:760px}
 @media(max-width:680px){.top-actions{gap:5px}.top-actions .button{padding:9px 10px;font-size:11px}.event-row{grid-template-columns:48px 4px minmax(0,1fr);gap:8px}.row-actions{grid-column:3;justify-content:flex-end}.row-actions .mini-button{padding:6px 8px}}
+
+/* Show manual sync on mobile; keep the header compact. */
+@media(max-width:680px){.top-actions #sync-now{display:inline-flex;align-items:center;justify-content:center;width:38px;min-width:38px;padding:8px 0;font-size:0;line-height:1}.top-actions #sync-now::before{content:"↻";font-size:20px}.top-actions #quick-add-top{white-space:nowrap}}
