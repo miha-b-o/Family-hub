@@ -51,8 +51,9 @@ export function eventForm(state,event=null,presetDate=null){
 }
 
 export function newEvent(state,form,existing){
- const data=Object.fromEntries(new FormData(form));
+ const fd=new FormData(form),data=Object.fromEntries(fd);data.reminderRecipients=fd.getAll("reminderRecipients");
  if(data.dateTo&&data.dateTo<data.date)throw new Error("Datum do ne sme biti pred datumom od.");
+ if(data.reminderEnabled&&data.reminderRecipients.length===0)throw new Error("Izberi vsaj enega prejemnika opomnika.");
  return {...existing,id:existing?.id||makeId(),title:data.title.trim(),date:data.date,dateTo:data.dateTo||data.date,time:data.time,endTime:data.endTime||data.time,allDay:!!data.allDay,reminderEnabled:!!data.reminderEnabled,reminderRecipients:data.reminderRecipients||[],reminderBefore:data.reminderBefore||"30m",memberId:data.memberId,note:data.note,color:state.members.find(m=>m.id===data.memberId)?.color||"#4d8ee8",repeatWeekly:!!data.repeatWeekly,repeatUntil:data.repeatWeekly?data.repeatUntil:data.dateTo||data.date,seriesId:data.repeatWeekly?(existing?.seriesId||null):null};
 }
 
