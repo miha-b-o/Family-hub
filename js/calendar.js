@@ -40,6 +40,12 @@ export function eventForm(state,event=null,presetDate=null){
  <div class="form-field"><label><input type="checkbox" name="repeatWeekly" ${event?.seriesId?"checked":""}> Ponavljaj vsak teden</label></div>
  <div class="form-field" id="repeat-until-wrap" ${event?.seriesId?"":"hidden"}><label>Ponavljaj do vključno</label><input type="date" name="repeatUntil" value="${event?.repeatUntil||date}" min="${date}"></div>
  <div class="form-field"><label>Za koga?</label><select name="memberId"><option value="">Vsi</option>${state.members.map(m=>`<option value="${m.id}" ${event?.memberId===m.id?"selected":""}>${esc(m.name)}</option>`).join('')}</select></div>
+ <section class="reminder-panel">
+ <div class="form-field reminder-switch"><label><input type="checkbox" name="reminderEnabled" ${event?.reminderEnabled?"checked":""}> Pošlji opomnik družinskim članom</label></div>
+ <div id="reminder-options" ${event?.reminderEnabled?"":"hidden"}>
+ <div class="form-field"><label>Prejemniki opomnika</label><div class="reminder-recipients">${state.members.map(m=>'<label class="recipient-option"><input type="checkbox" name="reminderRecipients" value="'+m.id+'" '+((event?.reminderRecipients||[]).includes(m.id)?"checked":"")+'><span>'+esc(m.name)+'</span></label>').join("")}</div></div>
+ <div class="form-field"><label>Kdaj naj opomni?</label><select name="reminderBefore"><option value="10m" ${(event?.reminderBefore||"30m")==="10m"?"selected":""}>10 minut prej</option><option value="30m" ${(event?.reminderBefore||"30m")==="30m"?"selected":""}>30 minut prej</option><option value="1h" ${(event?.reminderBefore||"30m")==="1h"?"selected":""}>1 uro prej</option><option value="1d" ${(event?.reminderBefore||"30m")==="1d"?"selected":""}>1 dan prej</option></select></div>
+ </div><p class="reminder-note">Izbira se shrani v aktivnost; samodejno pošiljanje obvestil še ni povezano.</p></section>
  <div class="form-field"><label>Opomba</label><textarea name="note">${esc(event?.note||"")}</textarea></div>
  <div class="form-actions"><button type="button" class="button secondary" data-close-modal>Prekliči</button><button class="button primary">Shrani aktivnost</button></div>`;
 }
@@ -47,7 +53,7 @@ export function eventForm(state,event=null,presetDate=null){
 export function newEvent(state,form,existing){
  const data=Object.fromEntries(new FormData(form));
  if(data.dateTo&&data.dateTo<data.date)throw new Error("Datum do ne sme biti pred datumom od.");
- return {...existing,id:existing?.id||makeId(),title:data.title.trim(),date:data.date,dateTo:data.dateTo||data.date,time:data.time,endTime:data.endTime||data.time,allDay:!!data.allDay,memberId:data.memberId,note:data.note,color:state.members.find(m=>m.id===data.memberId)?.color||"#4d8ee8",repeatWeekly:!!data.repeatWeekly,repeatUntil:data.repeatWeekly?data.repeatUntil:data.dateTo||data.date,seriesId:data.repeatWeekly?(existing?.seriesId||null):null};
+ return {...existing,id:existing?.id||makeId(),title:data.title.trim(),date:data.date,dateTo:data.dateTo||data.date,time:data.time,endTime:data.endTime||data.time,allDay:!!data.allDay,reminderEnabled:!!data.reminderEnabled,reminderRecipients:data.reminderRecipients||[],reminderBefore:data.reminderBefore||"30m",memberId:data.memberId,note:data.note,color:state.members.find(m=>m.id===data.memberId)?.color||"#4d8ee8",repeatWeekly:!!data.repeatWeekly,repeatUntil:data.repeatWeekly?data.repeatUntil:data.dateTo||data.date,seriesId:data.repeatWeekly?(existing?.seriesId||null):null};
 }
 
 export function makeEventSeries(item,existing=null){
