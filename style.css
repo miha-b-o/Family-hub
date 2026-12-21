@@ -33,3 +33,25 @@ body{background:linear-gradient(180deg,#eaf5fc 0%,#f4f9fd 55%,#edf6fc 100%);colo
 
 /* Show manual sync on mobile; keep the header compact. */
 @media(max-width:680px){.top-actions #sync-now{display:inline-flex;align-items:center;justify-content:center;width:38px;min-width:38px;padding:8px 0;font-size:0;line-height:1}.top-actions #sync-now::before{content:"↻";font-size:20px}.top-actions #quick-add-top{white-space:nowrap}}
+
+/* Family Hub v4.12: compact mobile week controls and reminder preferences */
+.week-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.week-controls{display:flex;flex-direction:row;align-items:center;gap:8px;flex-wrap:wrap}
+.week-controls .icon-button{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.week-controls strong{min-width:145px}
+.reminder-panel{background:#f3f9fe;border:1px solid #dcecf7;border-radius:13px;padding:10px 12px;margin:12px 0}
+.reminder-panel .form-field{margin:7px 0}
+.reminder-switch label{display:flex;align-items:center;gap:9px}
+.reminder-switch input,.recipient-option input{width:17px;height:17px;accent-color:var(--blue)}
+.reminder-recipients{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.recipient-option{display:flex;align-items:center;gap:8px;padding:8px;background:white;border:1px solid var(--line);border-radius:9px}
+.reminder-note{font-size:11px;color:#7a8798;margin:5px 0 0}
+@media(max-width:650px){
+ .week-heading{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+ .week-heading>div:first-child{width:100%}
+ .week-controls{width:100%;display:grid;grid-template-columns:36px minmax(0,1fr) 36px auto;align-items:center;gap:6px}
+ .week-controls strong{min-width:0;text-align:center;white-space:nowrap;font-size:10px}
+ .week-controls .month-toggle{font-size:10px;padding:7px 8px;white-space:nowrap}
+ .week-grid{margin-top:8px}
+ .reminder-recipients{grid-template-columns:1fr 1fr}
+}
