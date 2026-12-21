@@ -1,15 +1,15 @@
-
 import {DAYS,SHORT_DAYS,iso,addDays,dateLabel,makeId} from "./store.js";
 
-export function renderCalendar(state, selectedDate){
+export function renderCalendar(state, selectedDate, weekStart){
  const agenda=document.querySelector("#day-agenda"), grid=document.querySelector("#week-grid");
  const events=state.events.filter(e=>eventCoversDate(e,iso(selectedDate))).sort((a,b)=>(a.time||"").localeCompare(b.time||""));
  document.querySelector("#selected-date-title").textContent=iso(selectedDate)===iso(new Date(new Date().setHours(0,0,0,0)))?"Današnje aktivnosti":`${DAYS[selectedDate.getDay()]}, ${dateLabel(selectedDate)}`;
  document.querySelector("#selected-date-subtitle").textContent=events.length?`${events.length} ${events.length===1?"aktivnost":"aktivnosti"} na urniku`:"Za ta dan še ni vpisanih aktivnosti.";
- agenda.innerHTML=events.length?events.map(e=>{const m=state.members.find(x=>x.id===e.memberId);return `<article class="event-row" style="--event-color:${e.color||m?.color||"#4778f5"}"><div class="event-time">${e.time||"—"}${e.endTime?`<br><small>do ${e.endTime}</small>`:""}</div><div class="event-color"></div><div class="event-person">${avatar(m)}<div><div class="event-title">${esc(e.title)}${e.seriesId?` <small title="Tedenska ponovitev">↻</small>`:""}</div><div class="event-meta">${esc(m?.name||"Vsi")}${e.note?" · "+esc(e.note):""}</div></div></div><div class="row-actions"><button class="mini-button" data-edit-event="${e.id}">Uredi</button><button class="mini-button" data-delete-event="${e.id}">Izbriši</button></div></article>`}).join(""):`<div class="empty-state">Za ta dan ni aktivnosti. Dodaj prvo aktivnost.</div>`;
- const days=Array.from({length:7},(_,i)=>addDays(new Date(new Date().setHours(0,0,0,0)),i));
+ agenda.innerHTML=events.length?events.map(e=>{const m=state.members.find(x=>x.id===e.memberId);return `<article class="event-row" style="--event-color:${e.color||m?.color||"#4778f5"}"><div class="event-time">${e.allDay?"Cel dan":(e.time||"—")}${!e.allDay&&e.endTime?`<br><small>do ${e.endTime}</small>`:""}</div><div class="event-color"></div><div class="event-person">${avatar(m)}<div><div class="event-title">${esc(e.title)}${e.seriesId?` <small title="Tedenska ponovitev">↻</small>`:""}</div><div class="event-meta">${esc(m?.name||"Vsi")}${e.note?" · "+esc(e.note):""}</div></div></div><div class="row-actions"><button class="mini-button" data-edit-event="${e.id}">Uredi</button><button class="mini-button" data-delete-event="${e.id}">Izbriši</button></div></article>`}).join(""):`<div class="empty-state">Za ta dan ni aktivnosti. Dodaj prvo aktivnost.</div>`;
+ const start=weekStart||new Date(new Date().setHours(0,0,0,0));
+ const days=Array.from({length:7},(_,i)=>addDays(start,i));
  document.querySelector("#week-label").textContent=`${dateLabel(days[0])} – ${dateLabel(days[6])}`;
- grid.innerHTML=days.map(d=>{const list=state.events.filter(e=>eventCoversDate(e,iso(d))).sort((a,b)=>(a.time||"").localeCompare(b.time||""));return `<button class="day-card ${iso(d)===iso(selectedDate)?"selected":""} ${iso(d)===iso(new Date())?"today":""}" data-select-date="${iso(d)}"><div class="day-name">${iso(d)===iso(new Date())?"DANES":SHORT_DAYS[(d.getDay()+6)%7]}</div><div class="day-number">${d.getDate()}</div>${list.slice(0,2).map(e=>{const m=state.members.find(x=>x.id===e.memberId);return `<div class="day-event"><span class="tiny-avatar">${avatar(m)}</span><span>${esc(e.time||"")} ${esc(e.title)}</span></div>`}).join("")}${list.length>2?`<div class="event-meta">+${list.length-2} več</div>`:""}</button>`}).join("");
+ grid.innerHTML=days.map(d=>{const list=state.events.filter(e=>eventCoversDate(e,iso(d))).sort((a,b)=>(a.time||"").localeCompare(b.time||""));return `<button class="day-card ${iso(d)===iso(selectedDate)?"selected":""} ${iso(d)===iso(new Date())?"today":""}" data-select-date="${iso(d)}"><div class="day-name">${iso(d)===iso(new Date())?"DANES":SHORT_DAYS[(d.getDay()+6)%7]}</div><div class="day-number">${d.getDate()}</div>${list.slice(0,2).map(e=>{const m=state.members.find(x=>x.id===e.memberId);return `<div class="day-event"><span class="tiny-avatar">${avatar(m)}</span><span>${e.allDay?"Cel dan":esc(e.time||"")} ${esc(e.title)}</span></div>`}).join("")}${list.length>2?`<div class="event-meta">+${list.length-2} več</div>`:""}</button>`}).join("");
  renderMonth(state, new Date());
 }
 
@@ -33,7 +33,8 @@ export function eventForm(state,event=null,presetDate=null){
  <div class="form-field"><label>Datum od</label><input type="date" name="date" required value="${date}" aria-label="Datum od"></div>
  <div class="form-field"><label>Datum do</label><input type="date" name="dateTo" required value="${dateTo}" min="${date}" aria-label="Datum do"></div>
  </div>
- <div class="form-grid">
+ <div class="form-field all-day-toggle"><label><input type="checkbox" name="allDay" ${event?.allDay?"checked":""}> Celodnevna aktivnost (npr. dopust)</label></div>
+ <div class="form-grid" id="event-time-fields" ${event?.allDay?"hidden":""}>
  <div class="form-field"><label>Ura začetka</label><input type="time" name="time" id="event-start-time" value="${start}"></div>
  <div class="form-field"><label>Ura konca</label><input type="time" name="endTime" id="event-end-time" value="${event?.endTime||start}"></div>
  </div>
@@ -47,7 +48,7 @@ export function eventForm(state,event=null,presetDate=null){
 export function newEvent(state,form,existing){
  const data=Object.fromEntries(new FormData(form));
  if(data.dateTo&&data.dateTo<data.date)throw new Error("Datum do ne sme biti pred datumom od.");
- return {...existing,id:existing?.id||makeId(),title:data.title.trim(),date:data.date,dateTo:data.dateTo||data.date,time:data.time,endTime:data.endTime||data.time,memberId:data.memberId,note:data.note,color:state.members.find(m=>m.id===data.memberId)?.color||"#4d8ee8",repeatWeekly:!!data.repeatWeekly,repeatUntil:data.repeatWeekly?data.repeatUntil:data.dateTo||data.date,seriesId:data.repeatWeekly?(existing?.seriesId||null):null};
+ return {...existing,id:existing?.id||makeId(),title:data.title.trim(),date:data.date,dateTo:data.dateTo||data.date,time:data.time,endTime:data.endTime||data.time,allDay:!!data.allDay,memberId:data.memberId,note:data.note,color:state.members.find(m=>m.id===data.memberId)?.color||"#4d8ee8",repeatWeekly:!!data.repeatWeekly,repeatUntil:data.repeatWeekly?data.repeatUntil:data.dateTo||data.date,seriesId:data.repeatWeekly?(existing?.seriesId||null):null};
 }
 
 export function makeEventSeries(item,existing=null){
