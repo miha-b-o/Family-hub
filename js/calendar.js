@@ -10,7 +10,6 @@ export function renderCalendar(state, selectedDate, weekStart){
  const days=Array.from({length:7},(_,i)=>addDays(start,i));
  document.querySelector("#week-label").textContent=`${dateLabel(days[0])} – ${dateLabel(days[6])}`;
  grid.innerHTML=days.map(d=>{const list=state.events.filter(e=>eventCoversDate(e,iso(d))).sort((a,b)=>(a.time||"").localeCompare(b.time||""));return `<button class="day-card ${iso(d)===iso(selectedDate)?"selected":""} ${iso(d)===iso(new Date())?"today":""}" data-select-date="${iso(d)}"><div class="day-name">${iso(d)===iso(new Date())?"DANES":SHORT_DAYS[(d.getDay()+6)%7]}</div><div class="day-number">${d.getDate()}</div>${list.slice(0,2).map(e=>{const m=state.members.find(x=>x.id===e.memberId);return `<div class="day-event"><span class="tiny-avatar">${avatar(m)}</span><span>${e.allDay?"Cel dan":esc(e.time||"")} ${esc(e.title)}</span></div>`}).join("")}${list.length>2?`<div class="event-meta">+${list.length-2} več</div>`:""}</button>`}).join("");
- renderMonth(state, new Date());
 }
 
 export function renderMonth(state,monthDate){
