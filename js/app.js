@@ -30,6 +30,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  if(b.id==="delete-selected-tasks"){const ids=[...document.querySelectorAll("[data-select-task]:checked")].map(x=>x.dataset.selectTask);if(ids.length&&confirm("Izbrišem "+ids.length+" označenih nalog?")){state.tasks=state.tasks.filter(x=>!ids.includes(String(x.id)));persist("Označene naloge so izbrisane.");}}
  if(b.id==="add-member")editMember();if(b.dataset.editMember)editMember(b.dataset.editMember);if(b.dataset.closeModal!==undefined||b.id==="close-modal")closeModal();if(b.id==="export-data")exportData();if(b.id==="sync-device"||b.id==="sync-now")connectOrSyncDevice();
  if(b.id==="month-toggle"){const v=$("#month-view");v.hidden=!v.hidden;b.textContent=v.hidden?"Mesečni pregled":"Skrij mesečni pregled";b.setAttribute("aria-expanded",String(!v.hidden));if(!v.hidden)v.scrollIntoView({behavior:"smooth",block:"start"});}
+ if(b.id==="prev-week"){weekStart=addDays(weekStart,-7);selectedDate=new Date(weekStart);renderAll();}
+ if(b.id==="next-week"){weekStart=addDays(weekStart,7);selectedDate=new Date(weekStart);renderAll();}
  if(b.id==="prev-month"){monthDate=new Date(monthDate.getFullYear(),monthDate.getMonth()-1,1);renderMonth(state,monthDate);}if(b.id==="next-month"){monthDate=new Date(monthDate.getFullYear(),monthDate.getMonth()+1,1);renderMonth(state,monthDate);}
 });
 document.addEventListener("change",e=>{const t=e.target;if(t.dataset.toggleTask){const x=state.tasks.find(a=>a.id===t.dataset.toggleTask);if(x){x.done=t.checked;persist();}}if(t.dataset.toggleShopping){const x=state.shopping.find(a=>a.id===t.dataset.toggleShopping);if(x){x.done=t.checked;persist();}}if(t.id==="import-data")importData(t.files[0]);});
