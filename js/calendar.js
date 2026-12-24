@@ -54,14 +54,15 @@ export function newEvent(state,form,existing){
  const fd=new FormData(form),data=Object.fromEntries(fd);data.reminderRecipients=fd.getAll("reminderRecipients");
  if(data.dateTo&&data.dateTo<data.date)throw new Error("Datum do ne sme biti pred datumom od.");
  if(data.reminderEnabled&&data.reminderRecipients.length===0)throw new Error("Izberi vsaj enega prejemnika opomnika.");
- return {...existing,id:existing?.id||makeId(),title:data.title.trim(),date:data.date,dateTo:data.dateTo||data.date,time:data.time,endTime:data.endTime||data.time,allDay:!!data.allDay,reminderEnabled:!!data.reminderEnabled,reminderRecipients:data.reminderRecipients||[],reminderBefore:data.reminderBefore||"30m",memberId:data.memberId,note:data.note,color:state.members.find(m=>m.id===data.memberId)?.color||"#4d8ee8",repeatWeekly:!!data.repeatWeekly,repeatUntil:data.repeatWeekly?data.repeatUntil:data.dateTo||data.date,seriesId:data.repeatWeekly?(existing?.seriesId||null):null};
+ return {...existing,id:existing?.id||makeId(),title:data.title.trim(),date:data.date,dateTo:data.dateTo||data.date,time:data.time,endTime:data.endTime||data.time,allDay:!!data.allDay,reminderEnabled:!!data.reminderEnabled,reminderRecipients:data.reminderRecipients||[],reminderBefore:data.reminderBefore||"30m",memberId:data.memberId,note:data.note,color:state.members.find(m=>m.id===data.memberId)?.color||"#4d8ee8",repeatWeekly:fd.has("repeatWeekly"),repeatUntil:fd.has("repeatWeekly")?data.repeatUntil:data.dateTo||data.date,seriesId:fd.has("repeatWeekly")?(existing?.seriesId||null):null};
 }
 
 export function makeEventSeries(item,existing=null){
  if(existing?.seriesId){
   return [{...item,id:existing.id,seriesId:existing.seriesId}];
  }
- if(!item.repeatWeekly||!item.repeatUntil||item.repeatUntil<=item.date)return [{...item,seriesId:null}];
+ // A normal or all-day multi-day event is exactly one record. Only an explicitly checked weekly repeat expands into a series.
+ if(item.repeatWeekly!==true||!item.repeatUntil||item.repeatUntil<=item.date)return [{...item,seriesId:null}];
  const out=[],seriesId=makeId();
  let d=new Date(item.date+"T00:00:00"),last=new Date(item.repeatUntil+"T00:00:00"),endOffset=Math.max(0,Math.round((new Date((item.dateTo||item.date)+"T00:00:00")-d)/86400000));
  while(d<=last&&out.length<105){
