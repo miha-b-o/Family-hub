@@ -18,9 +18,18 @@ export async function activateDevice(code, deviceName){
   localStorage.setItem(TOKEN_KEY,result.token);
 }
 export async function pullRemote(){ if(!isDeviceActivated()) return null; return await call("get"); }
-export async function pushRemote(state){
+export async function pushRemote(state, options = {}){
   if(!isDeviceActivated()) return null;
   if(inFlight) return null;
   inFlight=true;
-  try { return await call("save",{data:state}); } finally { inFlight=false; }
+  try {
+    // Never let an accidental empty event array overwrite a populated shared calendar.
+    if (!options.allowEmptyEvents && Array.isArray(state?.events) && state.events.length === 0) {
+      const remote = await call("get");
+      if (Array.isArray(remote?.data?.events) && remote.data.events.length > 0) {
+        return {blocked:true, data:remote.data, updatedAt:remote.updatedAt};
+      }
+    }
+    return await call("save",{data:state});
+  } finally { inFlight=false; }
 }
